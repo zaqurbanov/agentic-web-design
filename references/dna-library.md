@@ -188,6 +188,14 @@ Cards for references already studied, in the format of `design-dna.md`. Values w
 - **Motion:** 27 unique Rive (`.riv`) state-machine animations (0 Lottie, 12 targeted videos) for crisp interactive product micro-demos; signature spring overshoot `cubic-bezier(0.34, 1.56, 0.64, 1)` (45× in CSS); Lenis smooth scroll; 232 inline `--random-delay` / `--random-scale` / `--random-duration` variables so floating elements move organically rather than in robotic lockstep.
 - **Premium because:** (1) communicates the entire AI thesis in one typographic contrast (`Ren[ai]ssance`) without generic dark-purple AI clichés; (2) tames 150+ updates via chaptered rhythm and escape hatches; (3) pairs classical restraint (90%) with fearless modern punctuation (10%).
 
+### Deep-tech / Scientific VC (topology.vc) — emerging tech venture firm, measured via CSS/JS & GLSL
+- **Vibe:** quiet scientific frontier; zero neon, zero hype — pure mineral charcoal, warm chalk, and a living 3D topological manifold.
+- **Grid & spacing:** spacious hairline-separated editorial bands (`1 px` `rgba(224, 232, 236, 0.30)`) over a fixed full-viewport WebGL scene; numbered portfolio index (`01.`–`08.`, `* Pre Topology`) and public-goods interactive maps (`Neuro Map`, `Scientific AI Map`, `Robotics Map`, `LatentZip`).
+- **Type:** **Light-weight monumentality** — `LazareGrotesk` Light & Regular and `Magnetik` Light scaled up to `.t-100`, `.t-120`, and `.t-160` (`100–160 px`) instead of bold display type, paired with `Space Mono` for indices, coordinates, and technical labels.
+- **Colour & surface:** deep charcoal `#151515` (void `#020202`), warm chalk `#E4E2D8` (never stark `#FFFFFF`), and muted mineral slate `#A7B4BA` with neutral greys `#DBDBDB` / `#9B9B9B` / `#424242`.
+- **Motion:** Three.js WebGL with **43 custom GLSL shaders**, **22 point-cloud / particle layers**, post-processing, and WebAudio ambience; camera path authored in **Theatre.js** (`/assets/theatre/topology/state.json`) and scrubbed smoothly with **Lenis + GSAP ScrollTrigger** using custom registered eases (`joe.inOut`, `joe.out`) plus CSS `cubic-bezier(0.65, 0, 0.35, 1)`.
+- **Premium because:** (1) the 3D manifold *is* the investment thesis (topological dimension reduction), never random decoration; (2) giant thin type with zero neon immediately separates deep-tech from noisy AI templates; (3) editorial principles and open-source maps build intellectual authority.
+
 ## Patterns across the library
 - **Header on scroll:** hide on scroll down and return on scroll up (furniture); shrink and gain a solid background (clay); become frosted glass with a 12–28 px blur (web designer, sauna); fade while a full-screen scene plays (mansion).
 - **Borders:** premium sites draw 1 px hairlines in their own ink colour at 7–20% opacity, rarely grey.

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topologiya '26 — Mineral Minimalizm &amp; 3D Hissəcik Səhnəsi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-charcoal: #151515;
+      --bg-void: #0B0B0B;
+      --chalk: #E4E2D8;
+      --chalk-muted: rgba(228, 226, 216, 0.62);
+      --chalk-faint: rgba(228, 226, 216, 0.34);
+      --slate: #A7B4BA;
+      --hairline: rgba(224, 232, 236, 0.22);
+      --hairline-strong: rgba(224, 232, 236, 0.42);
+      --ease-joe: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg-charcoal);
+      color: var(--chalk);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg-charcoal);
+    }
+
+    /* Fixed Living 3D Topological Canvas Background */
+    #manifold-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .stage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(21, 21, 21, 0.08) 0%, rgba(11, 11, 11, 0.72) 100%),
+        linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(21, 21, 21, 0.12) 38%, rgba(11, 11, 11, 0.65) 100%);
+    }
+
+    /* Content sits cleanly above the 3D manifold */
+    main, header, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Typography — Light-Weight Monumentality */
+    .display-xl {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(3.2rem, 9.2vw, 9.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      margin: 0;
+      color: var(--chalk);
+    }
+
+    .display-lg {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5.4vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--chalk);
+    }
+
+    .display-md {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: clamp(1.35rem, 2.4vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: 'Space Mono', ui-monospace, monospace;
+      font-weight: 400;
+    }
+
+    /* Minimal Editorial Header (Full width, hairline bottom) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 56px);
+      background: rgba(21, 21, 21, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--chalk);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--chalk);
+      border-radius: 50%;
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid var(--slate);
+      border-radius: 50%;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .top-nav a {
+      color: var(--chalk-muted);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s var(--ease-out);
+    }
+
+    .top-nav a:hover,
+    .top-nav a.is-active {
+      color: var(--chalk);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topo-chip {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--slate);
+      padding: 5px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .topo-chip:hover,
+    .topo-chip.is-active {
+      border-color: var(--chalk);
+      color: var(--chalk);
+      background: rgba(228, 226, 216, 0.06);
+    }
+
+    /* Subtle Boxless Right Coordinate Rail */
+    .coord-rail {
+      position: fixed;
+      right: clamp(14px, 2.2vw, 32px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .coord-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--chalk-faint);
+      transition: color 0.3s ease;
+    }
+
+    .coord-link.is-active,
+    .coord-link:hover {
+      color: var(--chalk);
+    }
+
+    .coord-tick {
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.4s var(--ease-joe), background 0.3s ease;
+    }
+
+    .coord-link.is-active .coord-tick {
+      width: 30px;
+      background: var(--slate);
+    }
+
+    /* Section Base */
+    .section {
+      min-height: 100svh;
+      padding: clamp(96px, 11vw, 148px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 112px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding-right: clamp(0px, 4vw, 44px);
+    }
+
+    /* 00: HERO */
+    .hero {
+      min-height: 100svh;
+      justify-content: space-between;
+      padding-top: 112px;
+      padding-bottom: 34px;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--slate);
+      letter-spacing: 0.06em;
+    }
+
+    .hero-center {
+      margin: auto 0;
+      padding: 36px 0;
+    }
+
+    .hero-sub {
+      margin: 28px 0 0;
+      max-width: 48ch;
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--chalk-muted);
+      font-weight: 300;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 16px;
+    }
+
+    .hero-telemetry {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--chalk-faint);
+      line-height: 1.6;
+    }
+
+    /* Bottom-center Mouse Cue */
+    .scroll-mouse {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--chalk-muted);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.25s ease, transform 0.35s var(--ease-out);
+    }
+
+    .scroll-mouse:hover {
+      color: var(--chalk);
+      transform: translateY(3px);
+    }
+
+    .mouse-outline {
+      width: 22px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      position: relative;
+      display: block;
+    }
+
+    .mouse-dot {
+      width: 2px;
+      height: 6px;
+      background: var(--slate);
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+      animation: dotSlide 1.8s var(--ease-joe) infinite;
+    }
+
+    @keyframes dotSlide {
+      0% { opacity: 0; transform: translate(-50%, 0); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, 12px); }
+    }
+
+    /* 01: THESIS & DIMENSION REDUCTION */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+      border-top: 1px solid var(--hairline);
+      padding-top: 40px;
+    }
+
+    .idx-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .body-copy {
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      line-height: 1.72;
+      color: var(--chalk-muted);
+      margin: 0 0 22px;
+    }
+
+    .shape-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .shape-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--hairline);
+      background: rgba(21, 21, 21, 0.55);
+      color: var(--chalk-muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .shape-btn:hover,
+    .shape-btn.is-active {
+      border-color: var(--chalk);
+      color: var(--chalk);
+      background: rgba(228, 226, 216, 0.08);
+    }
+
+    /* 02: PRINCIPLES (Quotes + Hairline Grid) */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline);
+      margin-top: 42px;
+    }
+
+    .principle-col {
+      padding: 32px 26px 28px 0;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .principle-col:not(:first-child) { padding-left: 26px; }
+    .principle-col:last-child { border-right: none; padding-right: 0; }
+
+    .principle-quote {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--slate);
+      border-left: 1px solid var(--hairline-strong);
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--chalk-faint);
+      text-transform: uppercase;
+    }
+
+    /* 03: SELECT PORTFOLIO & PUBLIC GOODS */
+    .portfolio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 5vw, 64px);
+      margin-top: 38px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 32px;
+    }
+
+    .index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .index-row {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--chalk-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.25s ease, padding-left 0.35s var(--ease-joe), background 0.25s ease;
+    }
+
+    .index-row:hover,
+    .index-row.is-active {
+      color: var(--chalk);
+      padding-left: 18px;
+      background: rgba(228, 226, 216, 0.035);
+    }
+
+    .index-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--slate);
+      min-width: 42px;
+    }
+
+    .index-name {
+      font-size: 1.18rem;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .index-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--chalk-faint);
+      text-transform: uppercase;
+    }
+
+    .inspector-box {
+      border: 1px solid var(--hairline);
+      background: rgba(21, 21, 21, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+
+    .inspector-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .meta-k {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--chalk-faint);
+      text-transform: uppercase;
+    }
+
+    .meta-v {
+      font-size: 0.94rem;
+      color: var(--chalk);
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 36px clamp(20px, 5vw, 72px);
+      background: rgba(11, 11, 11, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--chalk-faint);
+    }
+
+    .back-top {
+      color: var(--chalk);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+    .back-top:hover { opacity: 0.72; }
+
+    /* Reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-joe);
+    }
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .top-nav, .coord-rail { display: none; }
+      .split-editorial, .principles-grid, .portfolio-layout { grid-template-columns: 1fr; }
+      .principle-col { border-right: none; border-bottom: 1px solid var(--hairline); padding: 24px 0 !important; }
+      .container { padding-right: 0; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Living 3D Topological Particle Canvas -->
+  <canvas id="manifold-stage" aria-hidden="true"></canvas>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Full-Width Editorial Header -->
+  <header class="site-header">
+    <a href="#hero" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Topologiya</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Əsas naviqasiya">
+      <a href="#tezis" data-nav="tezis">01 Tezis</a>
+      <a href="#prinsipler" data-nav="prinsipler">02 Prinsiplər</a>
+      <a href="#portfel" data-nav="portfel">03 Portfel &amp; Xəritələr</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="topo-chip" id="audioToggleBtn" aria-pressed="false">Səs: Sönülü</button>
+      <span class="topo-chip" id="modeBadge" style="cursor:default;">TORUS · 3D</span>
+    </div>
+  </header>
+
+  <!-- Boxless Coordinate Rail -->
+  <aside class="coord-rail" aria-label="Bölmə göstəricisi">
+    <a href="#hero" class="coord-link is-active" data-rail="hero"><span>00</span><span class="coord-tick"></span></a>
+    <a href="#tezis" class="coord-link" data-rail="tezis"><span>01</span><span class="coord-tick"></span></a>
+    <a href="#prinsipler" class="coord-link" data-rail="prinsipler"><span>02</span><span class="coord-tick"></span></a>
+    <a href="#portfel" class="coord-link" data-rail="portfel"><span>03</span><span class="coord-tick"></span></a>
+  </aside>
+
+  <main>
+    <!-- 00: MONUMENTAL LIGHT-WEIGHT HERO -->
+    <section class="section hero" id="hero">
+      <div class="container">
+        <div class="hero-top-meta">
+          <span>DƏRİN TEXNOLOGİYA &amp; ELMİ SƏRHƏD FONDU</span>
+          <span id="liveCoords">DIM 128D → 3D · 2,200 NÖQTƏ</span>
+        </div>
+      </div>
+
+      <div class="container hero-center">
+        <h1 class="display-xl">
+          Sərhəddə<br />
+          görüşək.
+        </h1>
+        <p class="hero-sub">
+          Mürəkkəb, çoxölçülü texnologiyanı əsas mahiyyətinə qədər sadələşdirən erkən mərhələli vençur fondu. Aşağı skrol etdikcə arxadakı 3D topoloji hissəcik fəzası kamera yolu boyunca forma dəyişir.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="hero-bottom">
+          <div class="hero-telemetry">
+            PALİTRA: #151515 / #E4E2D8 / #A7B4BA<br />
+            SIFIR NEON · İNCƏ MONUMENTAL TİPOGRAFİYA
+          </div>
+
+          <a href="#tezis" class="scroll-mouse" aria-label="Tezis bölməsinə keç">
+            <span class="mouse-outline"><span class="mouse-dot"></span></span>
+            <span>Kəşf et</span>
+          </a>
+
+          <div class="hero-telemetry" style="text-align:right;">
+            TOPOLOGİYA ©2026<br />
+            AI · ROBOTOTEXNİKA · NEYROTEX
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: THESIS & DIMENSION REDUCTION -->
+    <section class="section" id="tezis">
+      <div class="container">
+        <div class="split-editorial reveal">
+          <div>
+            <span class="idx-label">01. ADIMIZ HARADAN GƏLİR</span>
+            <h2 class="display-lg">
+              Ölçü azaltma<br />sənəti.
+            </h2>
+          </div>
+          <div>
+            <p class="body-copy">
+              Riyaziyyatda və maşın öyrənməsində <strong>topoloji ölçü azaltma</strong> yüksək ölçülü, dolaşıq məlumat şəbəkəsini əsas keyfiyyətlərini itirmədən aydın formaya gətirir. Bizim işimiz də eynidir: səs-küyü təmizləyib yüksək inamlı texnoloji qərarlara çatmaq.
+            </p>
+            <p class="body-copy">
+              Arxadakı 3D hissəcik buludu skrol irəlilədikcə <em>Torus</em>, <em>Topoloji Dalğa</em> və <em>Sfera</em> arasında morfinq edir. Aşağıdakı düymələrlə formanı əl ilə də dəyişə bilərsən:
+            </p>
+
+            <div class="shape-switcher" role="group" aria-label="3D topologiya seçimi">
+              <button type="button" class="shape-btn is-active" data-shape="auto">Avto (Skrol yolu)</button>
+              <button type="button" class="shape-btn" data-shape="0">01 · Torus</button>
+              <button type="button" class="shape-btn" data-shape="1">02 · Dalğa Müstəvisi</button>
+              <button type="button" class="shape-btn" data-shape="2">03 · Sinqulyar Sfera</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: PRINCIPLES -->
+    <section class="section" id="prinsipler">
+      <div class="container">
+        <span class="idx-label reveal">02. PRİNSİPLƏRİMİZ</span>
+        <h2 class="display-lg reveal">Sən tullanırsan... Biz də tullanırıq.</h2>
+
+        <div class="principles-grid reveal">
+          <article class="principle-col">
+            <div>
+              <span class="idx-label">01 / İCRA</span>
+              <h3 class="display-md" style="margin-bottom:14px;">Vizyonla İcra Et</h3>
+              <p class="body-copy" style="font-size:0.94rem;margin:0;">
+                Ən böyük sıçrayış cəsarətli xəyal gücü ilə soyuqqanlı riyazi icranın kəsişməsində doğur.
+              </p>
+            </div>
+            <blockquote class="principle-quote">
+              “Hərəkətsiz vizyon xəyaldır. Vizyonsuz hərəkət isə kabusdur.”
+              <span class="quote-author">Yapon Atalar Sözü</span>
+            </blockquote>
+          </article>
+
+          <article class="principle-col">
+            <div>
+              <span class="idx-label">02 / MÜSTƏQİLLİK</span>
+              <h3 class="display-md" style="margin-bottom:14px;">Öz Müəllifin Ol</h3>
+              <p class="body-copy" style="font-size:0.94rem;margin:0;">
+                Başqalarının cızdığı konsensusa yox, mümkün olduğunu bildiyin gələcəyə söykən.
+              </p>
+            </div>
+            <blockquote class="principle-quote">
+              “Özünü müəllifləşdirən zehin reallığını başqalarının tərifinə buraxmır.”
+              <span class="quote-author">Robert Kegan</span>
+            </blockquote>
+          </article>
+
+          <article class="principle-col">
+            <div>
+              <span class="idx-label">03 / MARAQ</span>
+              <h3 class="display-md" style="margin-bottom:14px;">Maraqla İrəlilə</h3>
+              <p class="body-copy" style="font-size:0.94rem;margin:0;">
+                Dünyanı dəyişən hər kəşf səmimi verilmiş sadə bir “niyə?” sualından başlayır.
+              </p>
+            </div>
+            <blockquote class="principle-quote">
+              “Mən sadəcə şeylərin necə birləşdirildiyi ilə maraqlanırdım.”
+              <span class="quote-author">Klod Şennon</span>
+            </blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: SELECT PORTFOLIO & PUBLIC GOODS -->
+    <section class="section" id="portfel">
+      <div class="container">
+        <span class="idx-label reveal">03. SEÇİLMİŞ İNVESTİSİYALAR &amp; AÇIQ XƏRİTƏLƏR</span>
+        <h2 class="display-lg reveal">İctimai fayda və portfel.</h2>
+
+        <div class="portfolio-layout reveal">
+          <ul class="index-list" id="portfolioList"></ul>
+
+          <div class="inspector-box" id="inspectorBox">
+            <div>
+              <span class="idx-label" id="inspCode">01. · AÇIQ XƏRİTƏ</span>
+              <h3 class="display-md" id="inspTitle" style="margin-bottom:14px;">Neyro Xəritə (Neuro Map)</h3>
+              <p class="body-copy" id="inspDesc" style="font-size:0.95rem;margin:0;">
+                Beyin-kompüter interfeysləri, sinir dekodlaşdırması və qeyri-invaziv neyrotexnologiya sahəsinin interaktiv topoloji xəritəsi.
+              </p>
+            </div>
+            <div class="inspector-meta">
+              <div>
+                <div class="meta-k">SAHƏ</div>
+                <div class="meta-v" id="inspDomain">Neyrotexnologiya</div>
+              </div>
+              <div>
+                <div class="meta-k">STATUS</div>
+                <div class="meta-v" id="inspStatus">İctimai · Açıq Mənbə</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TOPOLOGİYA ©2026 · MİNERAL KÖMÜR #151515 &amp; TƏBAŞİR #E4E2D8</span>
+    <a href="#hero" class="back-top">↑ Yuxarı qayıt</a>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Portfolio & Public Goods Interactive Inspector
+      const items = [
+        { code: '01.', name: 'Neyro Xəritə (Neuro Map)', tag: 'İnteraktiv xəritə', domain: 'Neyrotexnologiya', status: 'Açıq Mənbə · 2026', shape: 2, desc: 'Beyin-kompüter interfeysləri, sinir dekodlaşdırması və qeyri-invaziv neyrotexnologiya sahəsinin interaktiv topoloji xəritəsi.' },
+        { code: '02.', name: 'Elmi AI Xəritəsi', tag: 'İnteraktiv xəritə', domain: 'Avtonom Kəşf', status: 'Açıq Mənbə · 2026', shape: 1, desc: 'Molekulyar simulyasiya, zülal dizaynı və avtonom laboratoriyalar üzrə qlobal tədqiqat klasterləri.' },
+        { code: '03.', name: 'Robototexnika Xəritəsi', tag: 'İnteraktiv xəritə', domain: 'Fiziki AI', status: 'Açıq Mənbə · 2026', shape: 0, desc: 'İnsana bənzər manipulyasiya, lokomosiya və real-vaxt sensor-motor modellərinin mənzərəsi.' },
+        { code: '04.', name: 'LatentZip', tag: 'GitHub', domain: 'Ölçü Azaltma', status: 'MIT Lisenziya', shape: 2, desc: 'Yüksək ölçülü vektor fəzalarını topoloji quruluşu qoruyaraq sıxışdıran yüngül kitabxana.' },
+        { code: '05.*', name: 'Helios Dynamics', tag: 'Pre-Topology', domain: 'Avtonom Sistemlər', status: 'Toxum Mərhələsi', shape: 1, desc: 'Sənaye mühitləri üçün özünü kalibrləyən yüksək dəqiqlikli robotik əl arxitekturası.' },
+        { code: '06.*', name: 'Cortex Foundry', tag: 'Pre-Topology', domain: 'Hesablama Biologiyası', status: 'Seriya A', shape: 0, desc: 'Təcrübə dövrəsini həftələrdən saatlara endirən sintetik biologiya mühərriki.' }
+      ];
+
+      const listEl = document.getElementById('portfolioList');
+      const inspCode = document.getElementById('inspCode');
+      const inspTitle = document.getElementById('inspTitle');
+      const inspDesc = document.getElementById('inspDesc');
+      const inspDomain = document.getElementById('inspDomain');
+      const inspStatus = document.getElementById('inspStatus');
+
+      let manualShape = 'auto';
+
+      function selectItem(idx) {
+        const it = items[idx];
+        if (!it) return;
+        listEl.querySelectorAll('.index-row').forEach((row, i) => row.classList.toggle('is-active', i === idx));
+        inspCode.textContent = `${it.code} · ${it.tag.toUpperCase()}`;
+        inspTitle.textContent = it.name;
+        inspDesc.textContent = it.desc;
+        inspDomain.textContent = it.domain;
+        inspStatus.textContent = it.status;
+      }
+
+      listEl.innerHTML = items
+        .map(
+          (it, idx) => `
+          <li>
+            <button type="button" class="index-row${idx === 0 ? ' is-active' : ''}" data-idx="${idx}">
+              <span class="index-num">${it.code}</span>
+              <span class="index-name">${it.name}</span>
+              <span class="index-tag">${it.tag}</span>
+            </button>
+          </li>`
+        )
+        .join('');
+
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.index-row');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        selectItem(idx);
+      });
+
+      // 2. Shape Switcher Controls
+      const shapeBtns = document.querySelectorAll('.shape-btn');
+      const modeBadge = document.getElementById('modeBadge');
+      const shapeNames = ['TORUS · 3D', 'DALĞA · 3D', 'SFERA · 3D'];
+
+      shapeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          manualShape = btn.getAttribute('data-shape');
+          shapeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+
+      // 3. Subtle Ambient WebAudio Drone (Starts only on click)
+      const audioBtn = document.getElementById('audioToggleBtn');
+      let audioCtx = null;
+      let osc1 = null;
+      let osc2 = null;
+      let gainNode = null;
+      let audioOn = false;
+
+      audioBtn.addEventListener('click', () => {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.0001;
+            gainNode.connect(audioCtx.destination);
+
+            osc1 = audioCtx.createOscillator();
+            osc1.type = 'sine';
+            osc1.frequency.value = 110;
+            osc1.connect(gainNode);
+            osc1.start();
+
+            osc2 = audioCtx.createOscillator();
+            osc2.type = 'triangle';
+            osc2.frequency.value = 164.81;
+            osc2.connect(gainNode);
+            osc2.start();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          audioOn = !audioOn;
+          const now = audioCtx.currentTime;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.linearRampToValueAtTime(audioOn ? 0.025 : 0.0001, now + 0.35);
+          audioBtn.classList.toggle('is-active', audioOn);
+          audioBtn.setAttribute('aria-pressed', String(audioOn));
+          audioBtn.textContent = audioOn ? 'Səs: Aktiv' : 'Səs: Sönülü';
+        } catch (err) {
+          audioBtn.textContent = 'Səs: Əlçatmaz';
+        }
+      });
+
+      // 4. Section Active Nav & Reveal Observer
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('[data-nav]');
+      const railLinks = document.querySelectorAll('[data-rail]');
+
+      const navObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('data-nav') === id));
+            railLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('data-rail') === id));
+          });
+        },
+        { rootMargin: '-40% 0px -45% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => navObs.observe(s));
+
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              revObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
+
+      // 5. Scroll-Driven 3D Topological Particle Manifold (Three.js + Seamless 2D 3D-Projected Fallback)
+      const canvas = document.getElementById('manifold-stage');
+      const liveCoords = document.getElementById('liveCoords');
+      const COUNT = 2200;
+
+      // Precompute 3 mathematical topologies: 0 = Torus, 1 = Saddle/Wave Manifold, 2 = Fibonacci Sphere
+      const pos0 = new Float32Array(COUNT * 3);
+      const pos1 = new Float32Array(COUNT * 3);
+      const pos2 = new Float32Array(COUNT * 3);
+
+      for (let i = 0; i < COUNT; i++) {
+        // Shape 0: Torus knot / ring
+        const u = (i / COUNT) * Math.PI * 2 * 13;
+        const v = (i / COUNT) * Math.PI * 2;
+        const R = 2.65;
+        const r = 0.92 + 0.22 * Math.sin(u * 2);
+        pos0[i * 3] = (R + r * Math.cos(u)) * Math.cos(v);
+        pos0[i * 3 + 1] = (R + r * Math.cos(u)) * Math.sin(v);
+        pos0[i * 3 + 2] = r * Math.sin(u);
+
+        // Shape 1: Topological Wave Sheet
+        const cols = 50;
+        const gx = ((i % cols) / cols - 0.5) * 6.8;
+        const gz = (Math.floor(i / cols) / (COUNT / cols) - 0.5) * 6.8;
+        const gy = Math.sin(gx * 0.95) * Math.cos(gz * 0.95) * 1.15;
+        pos1[i * 3] = gx;
+        pos1[i * 3 + 1] = gy;
+        pos1[i * 3 + 2] = gz;
+
+        // Shape 2: Fibonacci Sphere
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        const rad = 2.55;
+        pos2[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
+        pos2[i * 3 + 1] = rad * Math.cos(phi);
+        pos2[i * 3 + 2] = rad * Math.sin(phi) * Math.sin(theta);
+      }
+
+      let pointerX = 0, pointerY = 0, smoothPX = 0, smoothPY = 0;
+      window.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+        pointerY = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+      });
+
+      function getMorphWeights(scrollP) {
+        if (manualShape !== 'auto') {
+          const idx = parseInt(manualShape, 10);
+          return [idx === 0 ? 1 : 0, idx === 1 ? 1 : 0, idx === 2 ? 1 : 0];
+        }
+        // Smooth transition across page scroll: 0 -> 0.5 (Torus->Wave), 0.5 -> 1.0 (Wave->Sphere)
+        if (scrollP <= 0.5) {
+          const t = scrollP * 2;
+          return [1 - t, t, 0];
+        }
+        const t = (scrollP - 0.5) * 2;
+        return [0, 1 - t, t];
+      }
+
+      // Attempt Three.js WebGL first
+      let threeReady = false;
+      if (window.THREE) {
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.set(0, 0.3, 8.2);
+
+          const geometry = new THREE.BufferGeometry();
+          const currentPos = new Float32Array(pos0);
+          const colors = new Float32Array(COUNT * 3);
+          const cChalk = new THREE.Color(0xE4E2D8);
+          const cSlate = new THREE.Color(0xA7B4BA);
+
+          for (let i = 0; i < COUNT; i++) {
+            const mix = (i % 7 === 0) ? cSlate : cChalk;
+            colors[i * 3] = mix.r;
+            colors[i * 3 + 1] = mix.g;
+            colors[i * 3 + 2] = mix.b;
+          }
+
+          geometry.setAttribute('position', new THREE.BufferAttribute(currentPos, 3));
+          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          const material = new THREE.PointsMaterial({
+            size: 0.042,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.82
+          });
+
+          const points = new THREE.Points(geometry, material);
+          scene.add(points);
+
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          let smoothScrollP = 0;
+          let wCur = [1, 0, 0];
+          let time = 0;
+
+          function animateThree() {
+            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const targetP = Math.max(0, Math.min(1, window.scrollY / maxS));
+            smoothScrollP += (targetP - smoothScrollP) * 0.08;
+            smoothPX += (pointerX - smoothPX) * 0.06;
+            smoothPY += (pointerY - smoothPY) * 0.06;
+            time += reducedMotion ? 0 : 0.004;
+
+            const wTarget = getMorphWeights(smoothScrollP);
+            for (let k = 0; k < 3; k++) wCur[k] += (wTarget[k] - wCur[k]) * 0.07;
+
+            const arr = geometry.attributes.position.array;
+            for (let i = 0; i < COUNT * 3; i++) {
+              arr[i] = pos0[i] * wCur[0] + pos1[i] * wCur[1] + pos2[i] * wCur[2];
+            }
+            geometry.attributes.position.needsUpdate = true;
+
+            // Scroll-scrubbed camera & manifold rotation (Theatre.js-style keyframe path)
+            points.rotation.y = time + smoothScrollP * Math.PI * 1.45 + smoothPX * 0.25;
+            points.rotation.x = 0.25 + smoothScrollP * 0.9 - smoothPY * 0.2;
+            camera.position.z = 8.4 - smoothScrollP * 1.6;
+            camera.position.x = smoothPX * 0.45;
+            camera.position.y = 0.3 - smoothPY * 0.3;
+            camera.lookAt(0, 0, 0);
+
+            const dominant = wCur[0] >= wCur[1] && wCur[0] >= wCur[2] ? 0 : wCur[1] >= wCur[2] ? 1 : 2;
+            if (modeBadge) modeBadge.textContent = shapeNames[dominant];
+            if (liveCoords) liveCoords.textContent = `DIM 128D → 3D · θ ${(points.rotation.y % 6.28).toFixed(2)} · Z ${camera.position.z.toFixed(1)}`;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateThree);
+          }
+
+          threeReady = true;
+          requestAnimationFrame(animateThree);
+        } catch (e) {
+          threeReady = false;
+        }
+      }
+
+      // Seamless 2D Canvas 3D-Projected Fallback (if WebGL or CDN unavailable)
+      if (!threeReady && canvas) {
+        const ctx = canvas.getContext('2d');
+        function resize2D() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize2D();
+        window.addEventListener('resize', resize2D);
+
+        let smoothScrollP = 0, wCur = [1, 0, 0], t = 0;
+        function animate2D() {
+          const w = window.innerWidth, h = window.innerHeight;
+          const maxS = Math.max(1, document.documentElement.scrollHeight - h);
+          const targetP = Math.max(0, Math.min(1, window.scrollY / maxS));
+          smoothScrollP += (targetP - smoothScrollP) * 0.08;
+          t += reducedMotion ? 0 : 0.005;
+
+          const wTarget = getMorphWeights(smoothScrollP);
+          for (let k = 0; k < 3; k++) wCur[k] += (wTarget[k] - wCur[k]) * 0.07;
+
+          ctx.clearRect(0, 0, w, h);
+          const rotY = t + smoothScrollP * Math.PI * 1.4;
+          const rotX = 0.35 + smoothScrollP * 0.8;
+          const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+          const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+          const fov = Math.min(w, h) * 0.72;
+
+          for (let i = 0; i < COUNT; i += 2) {
+            const x0 = pos0[i * 3] * wCur[0] + pos1[i * 3] * wCur[1] + pos2[i * 3] * wCur[2];
+            const y0 = pos0[i * 3 + 1] * wCur[0] + pos1[i * 3 + 1] * wCur[1] + pos2[i * 3 + 1] * wCur[2];
+            const z0 = pos0[i * 3 + 2] * wCur[0] + pos1[i * 3 + 2] * wCur[1] + pos2[i * 3 + 2] * wCur[2];
+
+            const x1 = x0 * cosY - z0 * sinY;
+            const z1 = x0 * sinY + z0 * cosY;
+            const y2 = y0 * cosX - z1 * sinX;
+            const z2 = y0 * sinX + z1 * cosX + 7.4;
+
+            if (z2 <= 0.5) continue;
+            const sx = w * 0.5 + (x1 / z2) * fov;
+            const sy = h * 0.5 + (y2 / z2) * fov;
+            const alpha = Math.max(0.12, Math.min(0.85, (1 - z2 / 12)));
+            ctx.fillStyle = (i % 6 === 0) ? `rgba(167, 180, 186, ${alpha})` : `rgba(228, 226, 216, ${alpha})`;
+            ctx.fillRect(sx, sy, 1.8, 1.8);
+          }
+
+          requestAnimationFrame(animate2D);
+        }
+        requestAnimationFrame(animate2D);
+      }
+    })();
+  </script>
+</body>
+</html>

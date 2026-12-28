@@ -69,3 +69,9 @@ How award-winning sites make a page feel like a space. Each technique says what 
 - For exploratory catalogues with hundreds or thousands of visual items (films, music archives, exhibitions, design collections), replace paginated grids with a single full-`100dvh` WebGL canvas (`fixed inset-x-0 top-0 h-dvh w-screen`) where the focused item swells cleanly under the pointer/lens while neighbouring items compress around it (e.g. `nothing-to-watch.port80.ch` using Voroforce + GLSL shaders).
 - **Content IS the colour:** Keep the canvas `#0A0A0A` (or a muted neutral like `#AFA397`) and typography completely utilitarian (`DM Sans` + system monospace) with zero decorative brand accents so the artwork carries all colour.
 - Use iOS-like sheet easing (`cubic-bezier(0.32, 0.72, 0, 1)`) for detail drawers, and reserve this tier strictly for discovery—never for urgent transactional pages (clinics, quick pricing, bookings).
+
+## Metaphor-driven 3D & light-weight monumentality (scientific / deep-tech)
+- Build 3D scenes only when the geometry directly embodies the brand's thesis (e.g. `topology.vc` using a morphing topological point-cloud manifold to illustrate dimension reduction).
+- Author camera choreography as a continuous **scroll-scrubbed timeline** (e.g. Theatre.js `state.json` or smooth interpolated morph weights between torus, wave sheet, and sphere) paired with **Lenis** inertia and custom eases (`cubic-bezier(0.65, 0, 0.35, 1)`).
+- Pair the living dark canvas (`#151515`) with **zero-neon mineral neutrals** (`#E4E2D8` warm chalk, `#A7B4BA` slate) and **Light-weight (300) monumental display type** (`100–160 px`) anchored by `Space Mono` indices.
+- Always ship a graceful 2D Canvas 3D-projected fallback when WebGL is unavailable, plus explicit `prefers-reduced-motion` safety.

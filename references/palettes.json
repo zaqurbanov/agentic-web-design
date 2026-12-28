@@ -1,23 +1,178 @@
 [
-  {"name": "Soft power (fashion)", "mood": "pops", "field": "#3C1B12", "ink": "#FFE07A", "spark": "#6EC1FF", "spark_on": "the suit"},
-  {"name": "Drift (space)", "mood": "flies", "field": "#020930", "ink": "#F2F2F2", "spark": "#FF5A1F", "spark_on": "the astronaut's suit"},
-  {"name": "Volt (sneaker)", "mood": "takes off", "field": "#001BFD", "ink": "#F6F1E7", "spark": "#D4FF3A", "spark_on": "the shoe"},
-  {"name": "Ember (sneaker)", "mood": "burns", "field": "#020930", "ink": "#F2F2F2", "spark": "#FF5A1F", "spark_on": "the shoe"},
-  {"name": "Pearl (sneaker)", "mood": "glows", "field": "#3B1FA8", "ink": "#FFE07A", "spark": "#CDB8FF", "spark_on": "the shoe"},
-  {"name": "Bloom (sneaker)", "mood": "blooms", "field": "#0E3B2C", "ink": "#F7E9DF", "spark": "#FF2E88", "spark_on": "the shoe"},
-  {"name": "Glass cabins", "mood": "magical", "field": "#0B1426", "ink": "#EEF2F6", "spark": "#3DF5A6", "spark_on": "the northern lights"},
-  {"name": "Electric car", "mood": "fast", "field": "#17181B", "ink": "#ECE8E1", "spark": "#FF5A1F", "spark_on": "the stats bar"},
-  {"name": "Cliff spa", "mood": "sunrise", "field": "#2A1E3B", "ink": "#E6E1F2", "spark": "#FF7A59", "spark_on": "the sky at dawn"},
-  {"name": "Coffee roaster", "mood": "electric", "field": "#FDE152", "ink": "#2B1A12", "spark": "#2340FF", "spark_on": "a round badge and key word"},
-  {"name": "Club night", "mood": "wild", "field": "#0A0910", "ink": "#C9B6FF", "spark": "#FF5B1F", "spark_on": "the stage light"},
-  {"name": "Interiors studio", "mood": "sharp and modern", "field": "#F5EFE3", "ink": "#222222", "spark": "#2346FF", "spark_on": "an italic word and the button"},
-  {"name": "Running club", "mood": "unstoppable", "field": "#C15334", "ink": "#F2E8DC", "spark": "#B6FF2E", "spark_on": "the headline word and a sticker"},
-  {"name": "Fintech card", "mood": "bold and trustworthy", "field": "#060D20", "ink": "#DCEBFF", "spark": "#FF5C7A", "spark_on": "the card's glow and one word"},
-  {"name": "Ice cream", "mood": "bursts with joy", "field": "#FB86B6", "ink": "#B0122B", "spark": "#FFF04D", "spark_on": "a round badge"},
-  {"name": "Flower studio", "mood": "alive", "field": "#12302A", "ink": "#DDE6DA", "spark": "#FF2E8A", "spark_on": "the flower"},
-  {"name": "Canyon hotel", "mood": "escape", "field": "#2B1710", "ink": "#EAD8C8", "spark": "#19D3C5", "spark_on": "the pool water"},
-  {"name": "Rain jackets", "mood": "fearless", "field": "#2C3540", "ink": "#DCE7F0", "spark": "#FFD21F", "spark_on": "the jacket"},
-  {"name": "Tennis club", "mood": "unstoppable", "field": "#092742", "ink": "#FEFFFA", "spark": "#D4F800", "spark_on": "the headband and ball"},
-  {"name": "Ski school", "mood": "fast", "field": "#FEFFFA", "ink": "#404147", "spark": "#054861", "spark_on": "the ski suit"},
-  {"name": "Track cycling", "mood": "electric", "field": "#04183B", "ink": "#2C92E5", "spark": "#E01F9E", "spark_on": "the helmet"}
+  {
+    "name": "Soft power (fashion)",
+    "mood": "pops",
+    "field": "#3C1B12",
+    "ink": "#FFE07A",
+    "spark": "#6EC1FF",
+    "spark_on": "the suit"
+  },
+  {
+    "name": "Drift (space)",
+    "mood": "flies",
+    "field": "#020930",
+    "ink": "#F2F2F2",
+    "spark": "#FF5A1F",
+    "spark_on": "the astronaut's suit"
+  },
+  {
+    "name": "Volt (sneaker)",
+    "mood": "takes off",
+    "field": "#001BFD",
+    "ink": "#F6F1E7",
+    "spark": "#D4FF3A",
+    "spark_on": "the shoe"
+  },
+  {
+    "name": "Ember (sneaker)",
+    "mood": "burns",
+    "field": "#020930",
+    "ink": "#F2F2F2",
+    "spark": "#FF5A1F",
+    "spark_on": "the shoe"
+  },
+  {
+    "name": "Pearl (sneaker)",
+    "mood": "glows",
+    "field": "#3B1FA8",
+    "ink": "#FFE07A",
+    "spark": "#CDB8FF",
+    "spark_on": "the shoe"
+  },
+  {
+    "name": "Bloom (sneaker)",
+    "mood": "blooms",
+    "field": "#0E3B2C",
+    "ink": "#F7E9DF",
+    "spark": "#FF2E88",
+    "spark_on": "the shoe"
+  },
+  {
+    "name": "Glass cabins",
+    "mood": "magical",
+    "field": "#0B1426",
+    "ink": "#EEF2F6",
+    "spark": "#3DF5A6",
+    "spark_on": "the northern lights"
+  },
+  {
+    "name": "Electric car",
+    "mood": "fast",
+    "field": "#17181B",
+    "ink": "#ECE8E1",
+    "spark": "#FF5A1F",
+    "spark_on": "the stats bar"
+  },
+  {
+    "name": "Cliff spa",
+    "mood": "sunrise",
+    "field": "#2A1E3B",
+    "ink": "#E6E1F2",
+    "spark": "#FF7A59",
+    "spark_on": "the sky at dawn"
+  },
+  {
+    "name": "Coffee roaster",
+    "mood": "electric",
+    "field": "#FDE152",
+    "ink": "#2B1A12",
+    "spark": "#2340FF",
+    "spark_on": "a round badge and key word"
+  },
+  {
+    "name": "Club night",
+    "mood": "wild",
+    "field": "#0A0910",
+    "ink": "#C9B6FF",
+    "spark": "#FF5B1F",
+    "spark_on": "the stage light"
+  },
+  {
+    "name": "Interiors studio",
+    "mood": "sharp and modern",
+    "field": "#F5EFE3",
+    "ink": "#222222",
+    "spark": "#2346FF",
+    "spark_on": "an italic word and the button"
+  },
+  {
+    "name": "Running club",
+    "mood": "unstoppable",
+    "field": "#C15334",
+    "ink": "#F2E8DC",
+    "spark": "#B6FF2E",
+    "spark_on": "the headline word and a sticker"
+  },
+  {
+    "name": "Fintech card",
+    "mood": "bold and trustworthy",
+    "field": "#060D20",
+    "ink": "#DCEBFF",
+    "spark": "#FF5C7A",
+    "spark_on": "the card's glow and one word"
+  },
+  {
+    "name": "Ice cream",
+    "mood": "bursts with joy",
+    "field": "#FB86B6",
+    "ink": "#B0122B",
+    "spark": "#FFF04D",
+    "spark_on": "a round badge"
+  },
+  {
+    "name": "Flower studio",
+    "mood": "alive",
+    "field": "#12302A",
+    "ink": "#DDE6DA",
+    "spark": "#FF2E8A",
+    "spark_on": "the flower"
+  },
+  {
+    "name": "Canyon hotel",
+    "mood": "escape",
+    "field": "#2B1710",
+    "ink": "#EAD8C8",
+    "spark": "#19D3C5",
+    "spark_on": "the pool water"
+  },
+  {
+    "name": "Rain jackets",
+    "mood": "fearless",
+    "field": "#2C3540",
+    "ink": "#DCE7F0",
+    "spark": "#FFD21F",
+    "spark_on": "the jacket"
+  },
+  {
+    "name": "Tennis club",
+    "mood": "unstoppable",
+    "field": "#092742",
+    "ink": "#FEFFFA",
+    "spark": "#D4F800",
+    "spark_on": "the headband and ball"
+  },
+  {
+    "name": "Ski school",
+    "mood": "fast",
+    "field": "#FEFFFA",
+    "ink": "#404147",
+    "spark": "#054861",
+    "spark_on": "the ski suit"
+  },
+  {
+    "name": "Track cycling",
+    "mood": "electric",
+    "field": "#04183B",
+    "ink": "#2C92E5",
+    "spark": "#E01F9E",
+    "spark_on": "the helmet"
+  },
+  {
+    "name": "Scientific frontier (mineral VC)",
+    "mood": "quiet and precise",
+    "field": "#151515",
+    "ink": "#E4E2D8",
+    "spark": "#A7B4BA",
+    "spark_on": "coordinates, hairline ticks and subtle 3D nodes"
+  }
 ]
