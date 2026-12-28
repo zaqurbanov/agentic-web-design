@@ -29,6 +29,9 @@ A draft **FAILS** and must return to `ui-ux-designer` for a refinement pass if *
 - Internal technical strings (script names like `palette_check.py`, `visual_audit.py`, `patterns/`, or benchmark notes) leak into visible UI copy or the footer.
 - The first screen looks like a generic AI template or shows empty grey placeholder boxes.
 
+- A cinema/story hero places a **boxy frosted-glass HUD card** or heavy floating pill-bar over photography instead of a clean editorial top bar and a boxless hairline vertical rail.
+- A multi-act scroll story forces **3–4 wheel scrolls per frame** instead of 1-scroll = 1-act transitions, or lacks a direct skip-to-content mouse cue.
+
 ## Output format
 
 Return:

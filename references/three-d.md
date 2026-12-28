@@ -64,3 +64,8 @@ How award-winning sites make a page feel like a space. Each technique says what 
 - Render soft things (fog, blur, glow) at low resolution; cap the pixel ratio at 2; pause when the tab is hidden or the canvas is out of view.
 - One shared renderer for many cards where possible; dozens of separate WebGL contexts hit the browser's limit (about 16) and some stop drawing.
 - On phones, keep the fog and the HUD, and drop bending cards and flying planes to plain images.
+
+## Focus + Context spatial lens (Voronoi / fisheye catalogues)
+- For exploratory catalogues with hundreds or thousands of visual items (films, music archives, exhibitions, design collections), replace paginated grids with a single full-`100dvh` WebGL canvas (`fixed inset-x-0 top-0 h-dvh w-screen`) where the focused item swells cleanly under the pointer/lens while neighbouring items compress around it (e.g. `nothing-to-watch.port80.ch` using Voroforce + GLSL shaders).
+- **Content IS the colour:** Keep the canvas `#0A0A0A` (or a muted neutral like `#AFA397`) and typography completely utilitarian (`DM Sans` + system monospace) with zero decorative brand accents so the artwork carries all colour.
+- Use iOS-like sheet easing (`cubic-bezier(0.32, 0.72, 0, 1)`) for detail drawers, and reserve this tier strictly for discovery—never for urgent transactional pages (clinics, quick pricing, bookings).

@@ -46,3 +46,15 @@ Show agents concrete **bad → good** contrasts instead of abstract advice. Chec
 ## 11. Escaping LLM default font & palette clichés
 - **Bad (instant AI signature):** Reaching for `Cormorant Garamond + Inter` with generic beige (`#F4EFE6`) and bright orange (`#D96B27`) on every hospitality or craft site.
 - **Good:** Choose nuanced, distinctive surface tones (e.g. basalt `#121210`, raw travertine `#EFECE6`, oxidized copper `#A14624`) and full-diacritic pairings (`Literata` + `Golos Text`, `Instrument Serif` + `Manrope`, etc.).
+
+## 12. Boxy HUD overlays & pill headers vs editorial restraint
+- **Bad (obvious AI overlay):** Placing a dark frosted-glass control card with pill buttons on top of a hero/story photograph, or wrapping the top navbar inside a heavy floating `border-radius: 999px` pill bar.
+- **Good:** Use a clean, full-width transparent top bar that transitions to a hairline light/dark bar once past the hero, and replace bulky HUD cards on cinema stages with a boxless, minimal vertical hairline index on the right edge (`01 / 04` + quiet telemetry text).
+
+## 13. Multi-scroll sluggishness vs 1-scroll = 1-cinematic-act
+- **Bad (tiring):** Requiring 3–4 mouse-wheel notches inside a tall `360vh` sticky container just to change one photograph.
+- **Good:** Use `StoryStage.initSingleScrollCinema` from `patterns/effects/scroll-story-canvas.js` so **one** wheel tick (or swipe / arrow key) smoothly transitions to the next act with a directional `clip-path` wipe + scale motion and a ~700 ms lock, releasing cleanly into the next section after the final act.
+
+## 14. Direct skip-to-content mouse cue
+- **Bad (trapped in story):** Making the bottom scroll indicator only step forward by one slide instead of letting hurried visitors jump straight to the menu/pricing.
+- **Good:** Place a minimal animated mouse scroll icon at bottom-center labelled with the destination (e.g. `"Menyuya keç"`) that scrolls **directly** to the menu/conversion section on click, while wheel scrolling advances the story acts.

@@ -1,6 +1,95 @@
-// Supports BOTH Tier 1 (WebP frame-sequence <canvas> scrubbing) and Tier 2 (Fixed-Camera Keyframe Morph).
+// Supports Tier 1 (WebP frame-sequence <canvas>), Tier 2 continuous scroll, and Tier 2 Single-Scroll Cinema (1 wheel/swipe = 1 directional wipe act).
 // Works in plain <script src="..."> tags, respects prefers-reduced-motion: reduce, and stays 60fps via rAF.
 (() => {
+  function initSingleScrollCinema({
+    stageSelector = '[data-cinema-stage]',
+    frameSelector = '.cinema-frame',
+    beatSelector = '.beat',
+    nextSectionSelector = '#menyu',
+    skipCueSelector = '#scroll-cue',
+    lockMs = 720,
+    onActChange = null,
+  } = {}) {
+    const stage = document.querySelector(stageSelector);
+    const nextSection = document.querySelector(nextSectionSelector);
+    if (!stage) return;
+
+    const frames = Array.from(stage.querySelectorAll(frameSelector));
+    const beats = Array.from(stage.querySelectorAll(beatSelector));
+    const skipCue = document.querySelector(skipCueSelector);
+    if (!frames.length) return;
+
+    let current = 0;
+    let locked = false;
+
+    const goToAct = (next) => {
+      if (next === current || next < 0 || next >= frames.length) return;
+      const dir = next > current ? 1 : -1;
+      const prev = current;
+
+      frames.forEach((f) => f.classList.remove('is-prev', 'from-top'));
+      frames[prev].classList.remove('is-active');
+      frames[prev].classList.add('is-prev');
+
+      if (dir < 0) {
+        frames[next].classList.add('from-top');
+        frames[next].getBoundingClientRect();
+      }
+      frames[next].classList.remove('from-top');
+      frames[next].classList.add('is-active');
+
+      beats.forEach((b, i) => b.classList.toggle('is-active', i === next));
+      current = next;
+      if (typeof onActChange === 'function') onActChange(next, frames.length);
+
+      locked = true;
+      setTimeout(() => { locked = false; }, lockMs);
+    };
+
+    const step = (dir) => {
+      if (locked) return;
+      if (dir > 0) {
+        if (current < frames.length - 1) {
+          goToAct(current + 1);
+        } else if (nextSection) {
+          locked = true;
+          nextSection.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => { locked = false; }, lockMs);
+        }
+      } else if (dir < 0 && current > 0) {
+        goToAct(current - 1);
+      }
+    };
+
+    window.addEventListener('wheel', (e) => {
+      if (window.scrollY >= 16 || Math.abs(e.deltaY) < 12) return;
+      if (e.deltaY > 0 || (e.deltaY < 0 && current > 0)) {
+        e.preventDefault();
+        step(e.deltaY > 0 ? 1 : -1);
+      }
+    }, { passive: false });
+
+    let touchStartY = 0;
+    stage.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) >= 36) step(dy > 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (window.scrollY >= 16) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+    });
+
+    // Mouse icon jumps directly to the menu/conversion section on click
+    if (skipCue && nextSection) {
+      skipCue.addEventListener('click', () => nextSection.scrollIntoView({ behavior: 'smooth' }));
+    }
+
+    return { goToAct, step };
+  }
+
   function initKeyframeStory(sectionSelector = '[data-story-stage]') {
     const section = document.querySelector(sectionSelector);
     if (!section) return;
@@ -95,5 +184,5 @@
     }, { passive: true });
   }
 
-  window.StoryStage = { initKeyframeStory, initCanvasFrameStory };
+  window.StoryStage = { initSingleScrollCinema, initKeyframeStory, initCanvasFrameStory };
 })();

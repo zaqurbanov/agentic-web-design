@@ -173,6 +173,13 @@ Cards for references already studied, in the format of `design-dna.md`. Values w
 - **Motion:** wireframe loader with a percentage; the objects reflow between a wave over a timeline and a shelf of spines; click to open one alone and drag to rotate.
 - **Premium because:** (1) one model reused with different textures; (2) two views of the same collection; (3) handwritten notes against strict mono facts.
 
+### Movie discovery (nothing-to-watch.port80.ch) — interactive WebGL Voronoi lens over tens of thousands of films (Port80, Switzerland)
+- **Vibe:** dark spatial cinema lens; zero scrolling page, full-`100dvh` `#voroforce` WebGL canvas underneath a quiet React + Radix UI layer.
+- **Type:** utilitarian `DM Sans` + system monospace — deliberately quiet so it never competes with thousands of colourful film posters.
+- **Colour & surface:** deep charcoal `#0A0A0A` (`#FAFAFA` text, `#262626` 1 px borders, `#737373` muted) plus warm taupe alternate (`#AFA397` / `#978D82`), `16 px` frosted overlays only on drawers; zero decorative brand accent — the posters themselves are the colour.
+- **Motion:** force-directed Voronoi tessellation (`Voroforce` + GLSL shaders) magnifying focused posters like a gravity/fisheye lens; iOS-style drawer easing `cubic-bezier(0.32, 0.72, 0, 1)` and `cubic-bezier(0.22, 0.75, 0.35, 1)`.
+- **Premium because:** (1) replaces endless horizontal carousels with a single Focus + Context spatial lens; (2) lets artwork carry 100% of the colour; (3) keeps UI chrome invisible until requested.
+
 ## Patterns across the library
 - **Header on scroll:** hide on scroll down and return on scroll up (furniture); shrink and gain a solid background (clay); become frosted glass with a 12–28 px blur (web designer, sauna); fade while a full-screen scene plays (mansion).
 - **Borders:** premium sites draw 1 px hairlines in their own ink colour at 7–20% opacity, rarely grey.
