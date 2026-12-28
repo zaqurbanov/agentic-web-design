@@ -170,3 +170,18 @@ To avoid rebuilding fragile CSS/JS mechanics from prose, start from `patterns/to
 
 - Run `python3 scripts/extract_dna.py <url> --out dna-output` to extract computed typography, colour candidates, section rhythm, radii, `cubic-bezier(...)` curves, and a 5-frame scroll filmstrip before logging a reference into `references/dna-library.md`.
 - After any change to this skill, `agents/`, `references/` or `patterns/`, test against the 3 fixed briefs in `examples/BENCHMARKS.md` and log the critic scorecard and postmortem fixes.
+
+## Anti-template training & live benchmark
+
+- Before building, skim `references/before-after.md` to avoid the 7 most common generated-site failures.
+- New reusable patterns also include `patterns/hero-archetypes.css`, `patterns/price-menu-list.css`, and `patterns/booking-drawer.{css,js}`.
+- Inspect `examples/benchmark-coffee-baku.html` as a finished Azerbaijani reference build combining verified palette contrast, diacritic-safe masked headlines, category-filtered menu rows, and an accessible booking drawer.
+
+## Hard anti-AI-slop rules (learned from real benchmarks)
+
+- **Never fake photography with SVG circles or glowing blobs:** When a concept or test site needs photos, use real editorial photography (generated or curated) rather than geometric SVG stand-ins.
+- **Never repeat placeholder labels like `"Sample price"` / `"Nümunə qiymət"` across rows:** In concept/test drafts, use realistic sample figures with a single quiet footnote in the footer; in real client launches, confirm real prices with the owner before publishing.
+- **Never leak internal meta-text into visible UI:** Script names (`palette_check.py`, `visual_audit.py`), folder names (`patterns/`), or benchmark labels must never appear in the rendered page or footer.
+- **Avoid default LLM typography/palette clichés:** Do not default to `Cormorant Garamond + Inter` on generic beige/orange; pick intentional, full-diacritic pairings and nuanced surface tones, and build real visual depth (overlapping frames, scroll-reactive header, live toast feedback).
+
+- For tactile visual effects (film grain, restrained mesh light, cursor spotlight, magnetic CTA, editorial image unmask, frosted glass), load `skills/visual-effects/SKILL.md` and use `patterns/effects/` under the Restraint Budget (max 1 signature effect + 2 micro-interactions).

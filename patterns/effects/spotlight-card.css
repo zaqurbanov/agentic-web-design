@@ -1,0 +1,48 @@
+/* Cursor-following surface & 1px border spotlight (Linear / Apple style) */
+.fx-spotlight {
+  position: relative;
+  border-radius: var(--radius-outer, 14px);
+  background: var(--surface, #1A1917);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  --mx: -999px;
+  --my: -999px;
+}
+
+.fx-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.fx-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Light-theme variant */
+.fx-spotlight--light {
+  background: var(--surface, #EFECE6);
+  border-color: rgba(20, 19, 17, 0.1);
+}
+
+.fx-spotlight--light::before {
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(161, 70, 36, 0.09),
+    transparent 65%
+  );
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .fx-spotlight::before {
+    display: none;
+  }
+}

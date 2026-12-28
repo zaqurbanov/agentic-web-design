@@ -1,0 +1,38 @@
+/* Editorial clip-path image unmask & GPU-only subtle scroll parallax */
+.fx-unmask {
+  overflow: hidden;
+  border-radius: var(--radius-outer, 12px);
+}
+
+.fx-unmask > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(12% 0 0 0);
+  transform: scale(1.07);
+  opacity: 0;
+  transition:
+    clip-path 850ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 1050ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 500ms ease;
+}
+
+.fx-unmask.is-revealed > img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  opacity: 1;
+}
+
+[data-parallax] {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-unmask > img {
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
