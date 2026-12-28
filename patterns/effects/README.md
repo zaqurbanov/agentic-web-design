@@ -9,3 +9,6 @@ Lightweight, zero-dependency CSS & JS visual effects built for 60 fps and `prefe
 | `magnetic-cta.js` | Gentle magnetic attraction on 1 primary CTA | Capped at 7 px travel; resets smoothly on leave |
 | `scroll-reveal-and-parallax.css` + `.js` | Editorial `clip-path` image unmask + subtle parallax (`<= 8%`) | GPU-only transforms, `IntersectionObserver` driven |
 | `glass-surface.css` | Frosted glass header/panel with 1 px specular top edge | Preserves text contrast over photography |
+| `scroll-story-canvas.js` | Single-scroll cinema frame deck + scrubbed scroll story | 1 scroll tick = 1 crisp act; zero multi-scroll drag |
+| `adaptive-nav-theme.js` | Automatic `data-nav-theme="dark"\|"light"` header & rail inversion | `IntersectionObserver` driven; flips chrome over dark/light chapters |
+| `sticky-depth-stage.js` | Sticky 3-layer scroll-scrubbed zoom-out + peeling wings | GPU-only transforms; includes step-pill jump controls |

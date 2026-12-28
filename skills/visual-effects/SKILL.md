@@ -30,6 +30,8 @@ Before adding any effect, enforce this budget per page:
 | Tactile primary button pull | `patterns/effects/magnetic-cta.js` | `references/motion-craft.md` |
 | Editorial image unmask & subtle scroll parallax | `patterns/effects/scroll-reveal-and-parallax.{css,js}` | `references/effects.md` |
 | Crisp frosted floating header / overlay | `patterns/effects/glass-surface.css` | `references/premium-anatomy.md` |
+| Adaptive dark/light chapter chrome | `patterns/effects/adaptive-nav-theme.js` | `references/dna-library.md` |
+| Sticky 3-layer zoom-out & parallax depth | `patterns/effects/sticky-depth-stage.js` | `references/motion-craft.md` |
 | Full WebGL / Three.js scene | Custom shader / canvas | `references/three-d.md` |
 
 ## Hard Anti-Slop Red Flags (remove immediately)
@@ -38,3 +40,10 @@ Before adding any effect, enforce this budget per page:
 - Heavy drop shadows (`0 20px 60px rgba(139, 92, 246, 0.5)`) on every card.
 - Continuous bouncing, pulsing, or floating idle animations on buttons or icons.
 - Scroll hijacking that fights the user's trackpad or breaks mobile inertia.
+
+## Kinetic Craft Tokens (from Shopify Editions Winter '26)
+
+- **Signature spring overshoot:** `cubic-bezier(0.34, 1.56, 0.64, 1)` for tactile cards, command chips, and wing reveals.
+- **Organic procedural variance:** assign staggered `--random-delay` (`0.04s–0.45s`) and `--random-duration` inline CSS variables so ambient elements never animate in robotic lockstep.
+- **90/10 archival-to-accent ratio:** anchor 90% of the canvas in warm archival neutrals (e.g. `#F7F7EE` parchment / `#292919` olive ink) and reserve electric accents (`#8051FF`, `#FF1A8C`) strictly for 10% focal punctuation.
+- **Long-form escape hatches:** pair chaptered `--index` side rails with a `Back to navigation` anchor at the end of every major section.
