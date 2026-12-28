@@ -38,3 +38,7 @@ Return:
 1. **Verdict:** `PASS` or `FAIL`
 2. **Scorecard:** The 6 axis scores (X/5) with one-line evidence for each.
 3. **Must-fix list (ordered by visual impact):** Exact file, selector/section, what is wrong, and the concrete change required. Never give vague feedback like "make it pop" or "improve spacing" — specify exact adjustments (e.g., "Replace the SVG circles in `.craft__visual` with real editorial photography and add an overlapping 4:5 detail frame").
+
+## Additional Motion & Accessibility Checks (v11)
+- **Pause control on auto-scrolling marquees:** Any continuous logo or ticker marquee must pause on hover, honour `prefers-reduced-motion`, and offer an explicit Pause toggle (pure CSS `:checked` or button).
+- **Desktop sticky morph vs. mobile stack:** Tall sticky choreography tracks (`> 250vh`, e.g. card-morphing showcases) must cleanly collapse to a static vertical stack below `900 px` rather than trapping mobile readers in awkward sticky scroll.

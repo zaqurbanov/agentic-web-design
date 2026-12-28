@@ -47,3 +47,9 @@ Before adding any effect, enforce this budget per page:
 - **Organic procedural variance:** assign staggered `--random-delay` (`0.04s–0.45s`) and `--random-duration` inline CSS variables so ambient elements never animate in robotic lockstep.
 - **90/10 archival-to-accent ratio:** anchor 90% of the canvas in warm archival neutrals (e.g. `#F7F7EE` parchment / `#292919` olive ink) and reserve electric accents (`#8051FF`, `#FF1A8C`) strictly for 10% focal punctuation.
 - **Long-form escape hatches:** pair chaptered `--index` side rails with a `Back to navigation` anchor at the end of every major section.
+
+## Studio-White Product Proof & Lock-Playback (from Orior AI)
+
+- **Anatomical SVG leader lines + sonar pulse:** Anchor callouts to exact `(anchorX, anchorY)` percentages on an isolated `#FFFFFF` studio subject; trigger a soft expanding sonar ring (`0.6 -> 2.4`) followed by a diagonal-to-horizontal SVG polyline draw.
+- **Shared-element scroll morph (`ResizeObserver`):** Measure source card geometry dynamically so a result card can shrink and glide directly into Slot 1 of a 3-column motion gallery without hardcoded pixel offsets.
+- **Pure-CSS marquee pause:** Prefer a hidden checkbox + `:checked` sibling selector (`animation-play-state: paused`) for zero-JS accessible logo strips.

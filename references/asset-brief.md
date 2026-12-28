@@ -88,3 +88,12 @@ Use these bundled helpers to bridge AI-built prototypes to studio-grade producti
 | Theatre.js camera path | `scripts/generate_theatre_state.py` | Emits a valid `assets/theatre/state.json` keyframe timeline for scroll-scrubbed 3D. Enable `?studio=1` in the browser for a human designer to adjust and re-export. |
 | Rive `.riv` state machines | `patterns/effects/rive-or-canvas-slot.js` | Shared `progress` / `stateIndex` / `isHovered` contract: runs a lightweight Canvas state machine until `assets/rive/<name>.riv` is dropped in. |
 | Brand photography batch | `scripts/optimize_assets.py` | Detects double extensions (`.webp.jpg`), resizes without upscaling, outputs `.webp`, and flags assets over 450 KB. |
+
+### Video preload & lock-playback discipline (from Orior AI)
+- **Blob-preloaded hero scrub:** Display a crisp `.jpg`/`.webp` poster immediately for LCP, fetch the hero scrub `.mp4` with `fetchPriority="low"`, and bind `URL.createObjectURL(blob)` to `<video>` so frame-by-frame scroll scrubbing never stutters on network range requests.
+- **Lazy gallery videos + lock-playback (`t >= 0.985`):** Set `preload="none"` and a `.webp` poster on below-the-fold showcase videos; keep videos paused at frame `0` while cards fly/morph into position, calling `.play()` only once the card locks (`progress >= 0.985`).
+
+### Blob-preloaded video scrubbing & lock-playback standard
+- **Hero scrub video:** Always pair `<video>` with an instant `poster.jpg` for LCP, preload the `.mp4` with `fetchPriority="low"`, and load it into a `Blob` (`URL.createObjectURL`) before seeking `currentTime` so rapid scroll scrubbing never stalls on network range requests.
+- **Below-the-fold showcase videos:** Set `preload="none"`, `muted`, `playsInline`, and a lightweight `.webp` poster.
+- **Lock-playback (`t >= 0.985`):** When cards animate or morph into a gallery slot on scroll, keep their videos paused at frame `0` during flight and call `.play()` only once the card locks into place (`progress >= 0.985`).
