@@ -11,15 +11,28 @@ Work as an experienced UI/UX designer who also builds. A memorable site has one 
 
 0. **Research.** For a real business with a public footprint, first build a client profile from Google Maps photos and reviews, Instagram and nearby competitors: read `references/client-research.md` (or hand it to the `client-researcher` agent).
 1. **Brief.** Learn the business, the visitor, the main action, the language and what material exists (logo, photos, texts, prices). Ask only what you cannot reasonably assume, and say what you assumed.
-2. **Plan.** Before code, give the central idea, the page sections in order, colours, fonts and the few motion moments. Get agreement.
-3. **Assets.** If the plan needs photos or video (a hero photo, a scroll story, a background loop), warn the user now and write an asset brief: each file's name, folder, size, length and a ready-to-paste prompt for an image or video tool. Read `references/asset-brief.md`.
-4. **Build.** Write your own code, using the file names from the asset brief, with same-size placeholders until the files arrive. Use plain HTML, CSS and JavaScript unless the project already uses something else. Never invent prices, reviews or addresses; mark missing material clearly and list it for the user.
-5. **Check in a browser** at about 1440 px and 390 px wide: take screenshots, try every control by keyboard and pointer, turn reduced motion on, read the console. Fix what you find, then look again. When the user uploads assets, check each file against the brief.
-6. **Hand over.** Say what was built, what was checked and what is still missing, including which asset files are still awaited.
+2. **Plan & lock tokens.** Before writing HTML, give the central idea, the page sections in order, colours (verified with `scripts/palette_check.py`), fonts, spacing scale and the few motion moments. Record these in a short `DESIGN_SPEC.md` and define them as CSS custom properties in `:root` before building sections. Get agreement when working interactively.
+3. **Assets & Prototype Mode.** If the plan needs photos or video (a hero photo, a scroll story, a background loop), warn the user now and write `ASSETS.md`: each file's name, folder, size, length and a ready-to-paste prompt for an image or video tool. Read `references/asset-brief.md`. When real assets are not yet supplied (such as a test or concept build), enable **Prototype Mode**: keep the exact asset file paths ready for drop-in, but render crafted inline SVG compositions, editorial typographic framing or atmospheric CSS surfaces instead of dead grey boxes.
+4. **Build.** Write your own code using plain HTML, CSS and JavaScript unless the project already uses something else. Never invent prices, reviews or addresses; mark missing material clearly and list it for the user.
+5. **Audit & refine.** Run `python3 scripts/visual_audit.py <entry-file-or-url> --out audit-output` (when Playwright is available) or check in a browser at about 1440 px and 390 px wide: inspect above-the-fold and full-page screenshots, test keyboard and pointer controls, check `prefers-reduced-motion` and read the console. Run the draft through the `design-critic` agent (or its 6-axis rubric) and complete at least one targeted refinement pass before handover. When the user uploads assets, check each file against `ASSETS.md`.
+6. **Hand over.** Say what was built, what the audit found and fixed, and what is still missing, including which asset files are still awaited.
 
-Read `references/ux-foundations.md` before planning any page. For multilingual sites, SEO metadata, structured data or launch handover, read `references/multilingual-and-seo.md`.
+## Reference routing (load only what fits)
 
-When the user gives a reference (a site, screenshot or video), take it apart with `references/design-dna.md` and record its Design DNA before designing. Define tokens (colour, type scale, spacing, radius, easing, durations) as CSS custom properties before writing sections.
+Do **not** load all 20 files in `references/` at once — overloading context dilutes design taste. Load the two core files plus **at most 2–3** project-specific guides:
+
+| Project need | Read these references |
+|---|---|
+| **Always (every project)** | `references/ux-foundations.md`, `references/color.md` |
+| **Hero feels flat, dull or generic** | `references/hero.md`, `references/premium-anatomy.md` |
+| **Luxury / architecture / fashion / editorial** | `references/premium-editorial.md`, `references/premium-anatomy.md` |
+| **Clinic, coach, studio, local service** | `references/service-business.md`, `references/pickers.md` (if booking/selecting) |
+| **Story-driven brand / studio / hotel / festival** | `references/story-world.md`, `references/motion-craft.md` |
+| **Dashboard, planner, web app or icon set** | `references/interactive-app.md` |
+| **Scroll story, custom motion or 3D/WebGL** | `references/motion-craft.md`, `references/effects.md`, `references/three-d.md` or `references/living-background.md` |
+| **User gave a reference site or screenshot** | `references/design-dna.md` (and `references/dna-library.md` when comparing archetypes) |
+| **Multilingual, Azerbaijani/Cyrillic or SEO launch** | `references/multilingual-and-seo.md` |
+| **Photography, illustrations or video brief** | `references/images.md`, `references/asset-brief.md` |
 
 ## 1. Find the idea before designing
 
