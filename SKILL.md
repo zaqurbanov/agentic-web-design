@@ -185,3 +185,7 @@ To avoid rebuilding fragile CSS/JS mechanics from prose, start from `patterns/to
 - **Avoid default LLM typography/palette clichés:** Do not default to `Cormorant Garamond + Inter` on generic beige/orange; pick intentional, full-diacritic pairings and nuanced surface tones, and build real visual depth (overlapping frames, scroll-reactive header, live toast feedback).
 
 - For tactile visual effects (film grain, restrained mesh light, cursor spotlight, magnetic CTA, editorial image unmask, frosted glass), load `skills/visual-effects/SKILL.md` and use `patterns/effects/` under the Restraint Budget (max 1 signature effect + 2 micro-interactions).
+
+## Narrative direction (`agents/story-director.md`)
+
+Before writing code, run `story-director` to propose 2–3 tailored options from the 6 experience tiers (Frame-Sequence Canvas, Keyframe Photo Morph, Hybrid Loop Hero, Interactive 3D/WebGL, Kinetic Type/SVG, or Quiet Editorial) based on client research, let the user pick, and lock `STORYBOARD.md`. Use `scripts/video_to_frames.py` and `patterns/effects/scroll-story-canvas.js` for Tier 1 & Tier 2 builds.

@@ -8,7 +8,8 @@ An agentic web design skill, multi-agent workflow, reference library, reusable C
 agentic-web-design/
 ├── SKILL.md                    # Core web-designer skill, workflow & reference routing
 ├── agents/
-│   ├── client-researcher.md    # Researches real businesses (Maps, Instagram, competitors)
+│   ├── client-researcher.md
+│   ├── story-director.md       # 6-tier narrative & visual experience selector    # Researches real businesses (Maps, Instagram, competitors)
 │   ├── ui-ux-designer.md       # Plans tokens, builds in HTML/CSS/JS, refines drafts
 │   └── design-critic.md        # Audits desktop/mobile visuals & enforces quality gates
 ├── patterns/                   # Tested plain CSS/JS primitives (diacritic-safe, reduced-motion)
@@ -16,6 +17,7 @@ agentic-web-design/
 ├── examples/
 │   └── BENCHMARKS.md           # 3 fixed benchmark briefs & postmortem log template
 └── scripts/
+    ├── video_to_frames.py      # Converts 4–8s MP4 to WebP frame sequence + manifest
     ├── palette_check.py        # WCAG contrast & role checker for field/ink/spark palettes
     ├── visual_audit.py         # Playwright desktop/mobile screenshot & DOM audit tool
     └── extract_dna.py          # Automated Design DNA + 5-frame scroll-filmstrip extractor
