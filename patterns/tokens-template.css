@@ -1,0 +1,68 @@
+/* Starter Design Tokens — verify field/ink/spark with scripts/palette_check.py first */
+:root {
+  /* Palette (replace per project) */
+  --field: #F4F1EC;
+  --surface: #EAE4DA;
+  --ink: #141311;
+  --ink-muted: rgba(20, 19, 17, 0.68);
+  --rule: rgba(20, 19, 17, 0.12);
+  --spark: #C2491F;
+  --spark-on: #F4F1EC;
+
+  /* Typography */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-display: clamp(3rem, 7vw, 6.5rem);
+  --text-h2: clamp(2rem, 4vw, 3.25rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+  --text-label: 0.75rem;
+
+  /* Spacing & Container */
+  --gutter: clamp(20px, 4vw, 64px);
+  --container-max: 1320px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --section-pad: clamp(5rem, 10vw, 9rem);
+
+  /* Nested Radii (inner = outer - padding) */
+  --radius-outer: 18px;
+  --radius-pad: 8px;
+  --radius-inner: calc(var(--radius-outer) - var(--radius-pad));
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}

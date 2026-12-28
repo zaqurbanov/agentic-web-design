@@ -67,3 +67,15 @@ Then add what is reusable to the right reference file, so the skill keeps the le
 2. Give each section its own composition; never repeat one layout section after section.
 3. Keep proportions on phone and desktop with clamp() or a responsive scale.
 4. Before handing over, ask: would this be shown on Awwwards, or does it look like a standard template? If the latter, find what is generic and change it.
+
+## Automated extraction & scroll filmstrip
+
+Use `scripts/extract_dna.py` to capture computed styles, typography ratios, colour candidates, section heights/padding, radii, `cubic-bezier(...)` curves, and a 5-frame scroll filmstrip (`scroll-00.png` → `scroll-100.png`):
+
+```bash
+python3 scripts/extract_dna.py https://example.com --out dna-output
+```
+
+Always combine the measured `dna.json` / `dna-report.md` output with two qualitative layers:
+1. **Section Rhythm Blueprint:** Summarise the macro sequence as a compact chain (for example: `[Dark full-bleed hero] → [Light editorial statement] → [Asymmetric 60/40 detail] → [Compact numbered list 01–04] → [Echo CTA]`).
+2. **Scroll & state choreography:** Inspect `scroll-00.png` through `scroll-100.png` (and interactive menus/tabs) to record header collapse, sticky stages, and hover previews. Promote repeatable mechanics into `patterns/` as clean plain CSS/JS primitives so future builds do not reinvent them from prose.

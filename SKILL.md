@@ -155,3 +155,18 @@ Where it helps, turn one input into an object from the business's world: a booki
 ## 5. Originality
 
 Learn techniques from references. Do not copy another site's brand, images, text or layout.
+
+## Reusable primitives (`patterns/`)
+
+To avoid rebuilding fragile CSS/JS mechanics from prose, start from `patterns/tokens-template.css` and pull only the 1–2 primitives that match the site's central idea:
+
+- `patterns/masked-headline.css` + `.js` — diacritic-safe rising-line headline reveal (`Ə, ğ, İ, Ş, Ç, Ü`).
+- `patterns/asymmetric-editorial.css` — 60/40 editorial split with overlapping detail frame.
+- `patterns/sticky-story.css` + `.js` — sticky visual stage synced with scrolling narrative beats.
+- `patterns/hover-reveal-list.css` + `.js` — readable rows with lit underline and non-covering hover preview.
+- `patterns/mobile-action-bar.css` — dedicated 390 px bottom CTA bar with safe-area padding.
+
+## Learning from references & benchmarks
+
+- Run `python3 scripts/extract_dna.py <url> --out dna-output` to extract computed typography, colour candidates, section rhythm, radii, `cubic-bezier(...)` curves, and a 5-frame scroll filmstrip before logging a reference into `references/dna-library.md`.
+- After any change to this skill, `agents/`, `references/` or `patterns/`, test against the 3 fixed briefs in `examples/BENCHMARKS.md` and log the critic scorecard and postmortem fixes.

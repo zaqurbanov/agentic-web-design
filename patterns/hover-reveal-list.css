@@ -1,0 +1,72 @@
+/* Clean readable list rows with lit underline and offset hover preview image */
+.hover-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+}
+
+.hover-list__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+  cursor: pointer;
+}
+
+.hover-list__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--spark, #C2491F);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.hover-list__title {
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.hover-list__item:hover::after,
+.hover-list__item:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.hover-list__item:hover .hover-list__title,
+.hover-list__item:focus-visible .hover-list__title {
+  transform: translateX(8px);
+}
+
+.hover-list__preview {
+  position: fixed;
+  width: 220px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-inner, 10px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition:
+    opacity var(--dur-fast, 180ms) ease,
+    transform var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  z-index: 40;
+}
+
+.hover-list__preview.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (hover: none), (max-width: 860px) {
+  .hover-list__preview {
+    display: none;
+  }
+}

@@ -1,0 +1,39 @@
+/* Rising-line masked headline with safe vertical buffer for diacritics (Ə, ğ, İ, Ş, Ç, Ü) */
+.masked-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.masked-line {
+  display: block;
+  overflow: hidden;
+  /* Extra padding + matching negative margin prevents top/bottom glyph clipping */
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.masked-line > span {
+  display: inline-block;
+  transform: translateY(108%);
+  opacity: 0;
+  transition:
+    transform var(--dur-slow, 900ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    opacity 500ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  transition-delay: calc(var(--line-index, 0) * 90ms);
+}
+
+.masked-headline.is-visible .masked-line > span {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masked-line > span {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
