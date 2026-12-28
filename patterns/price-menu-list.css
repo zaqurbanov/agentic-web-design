@@ -1,0 +1,126 @@
+/* Scannable editorial price / menu table — plain readable rows, no noisy card boxes */
+.price-list {
+  width: 100%;
+  border-top: 1px solid var(--rule, rgba(20, 19, 17, 0.14));
+}
+
+.price-list__group {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.price-list__group-title {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule, rgba(20, 19, 17, 0.12));
+  transition: background-color var(--dur-fast, 180ms) ease;
+}
+
+.price-row:hover {
+  background-color: rgba(20, 19, 17, 0.025);
+}
+
+.price-row__main {
+  min-width: 0;
+}
+
+.price-row__title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.price-row__name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink, #141311);
+}
+
+.price-row__tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule, rgba(20, 19, 17, 0.2));
+  color: var(--ink-muted, rgba(20, 19, 17, 0.72));
+}
+
+.price-row__desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-muted, rgba(20, 19, 17, 0.68));
+  max-width: 58ch;
+}
+
+.price-row__aside {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-row__price {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, #141311);
+}
+
+.price-row__unit {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted, rgba(20, 19, 17, 0.62));
+}
+
+/* Optional clean category tabs above the menu */
+.price-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.price-tab {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--rule, rgba(20, 19, 17, 0.2));
+  background: transparent;
+  color: var(--ink, #141311);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 180ms) ease, color var(--dur-fast, 180ms) ease;
+}
+
+.price-tab[aria-selected="true"] {
+  background: var(--ink, #141311);
+  color: var(--field, #F4F1EC);
+  border-color: var(--ink, #141311);
+}
+
+@media (max-width: 540px) {
+  .price-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .price-row__aside {
+    text-align: left;
+  }
+
+  .price-row__unit {
+    display: inline;
+    margin-left: 0.45rem;
+  }
+}

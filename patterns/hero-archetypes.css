@@ -1,0 +1,224 @@
+/* Three distinct hero archetypes — pick ONE that fits the central idea (never combine all three). */
+
+/* Shared safe container + scrim helpers */
+.hero-base {
+  position: relative;
+  min-height: min(92svh, 900px);
+  display: grid;
+  background: var(--field, #F4F1EC);
+  color: var(--ink, #141311);
+  overflow-x: clip;
+}
+
+.hero-kicker {
+  font-size: var(--text-label, 0.75rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted, rgba(20, 19, 17, 0.68));
+  margin: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0;
+  /* Extra vertical breathing room for Azerbaijani diacritics (Ə, ğ, İ, Ş, Ç, Ü) */
+  padding-block: 0.08em;
+}
+
+.hero-lead {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ink-muted, rgba(20, 19, 17, 0.72));
+  margin: 0;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--spark, #C2491F);
+  color: var(--spark-on, #F4F1EC);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   A. Split Editorial Hero (quiet premium, studios, clinics)
+   ============================================================ */
+.hero-split {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--container-max, 1320px);
+  margin-inline: auto;
+  padding: clamp(5rem, 9vw, 8rem) var(--gutter, clamp(20px, 4vw, 64px)) clamp(3rem, 6vw, 5rem);
+}
+
+.hero-split__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.hero-split__media {
+  position: relative;
+}
+
+.hero-split__media img,
+.hero-split__media svg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-outer, 18px);
+}
+
+.hero-split__badge {
+  position: absolute;
+  left: -18px;
+  bottom: 24px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--field, #F4F1EC);
+  border: 1px solid var(--rule, rgba(20, 19, 17, 0.12));
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   B. Full-Bleed Atmospheric Hero (hospitality, travel, sport)
+   ============================================================ */
+.hero-bleed {
+  align-items: end;
+  color: #F7F5F0;
+  background: #0F0E0D;
+}
+
+.hero-bleed__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-bleed__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 11, 10, 0.84) 0%,
+    rgba(12, 11, 10, 0.42) 45%,
+    rgba(12, 11, 10, 0.16) 100%
+  );
+}
+
+.hero-bleed__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max, 1320px);
+  margin-inline: auto;
+  padding: 6rem var(--gutter, clamp(20px, 4vw, 64px)) clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: end;
+  gap: 2rem;
+}
+
+.hero-bleed__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero-bleed .hero-lead,
+.hero-bleed .hero-kicker {
+  color: rgba(247, 245, 240, 0.86);
+}
+
+/* ============================================================
+   C. Focal Product / Poster Hero (shops, drinks, objects)
+   ============================================================ */
+.hero-poster {
+  place-items: center;
+  padding: clamp(5rem, 9vw, 7rem) var(--gutter, clamp(20px, 4vw, 64px)) clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-poster__backdrop-word {
+  grid-area: 1 / 1;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(4.2rem, 16vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: var(--ink, #141311);
+  opacity: 0.92;
+  user-select: none;
+  z-index: 1;
+}
+
+.hero-poster__subject {
+  grid-area: 1 / 1;
+  width: min(360px, 68vw);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-outer, 18px);
+  z-index: 2;
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.22);
+}
+
+.hero-poster__footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 2rem;
+}
+
+/* ============================================================
+   Mobile (independent composition at <= 860px)
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-split__media {
+    order: -1;
+  }
+
+  .hero-split__badge {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .hero-bleed__inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-poster__backdrop-word {
+    opacity: 0.2;
+    font-size: clamp(3.4rem, 20vw, 6.5rem);
+  }
+}
