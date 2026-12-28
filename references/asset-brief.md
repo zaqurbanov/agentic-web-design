@@ -78,3 +78,13 @@ When the user says the files are uploaded, inspect the folder and each image:
 - Generated pictures are illustrations, not evidence. For anything a customer relies on (the clinic's rooms, the hotel's view, the team) ask for real photos.
 - Where generated pictures carry the page, suggest a short, plain disclosure, as a large furniture brand does on its campaign: "This experience includes images generated and/or edited with AI tools." It costs little and protects trust.
 - The user is responsible for the image tool's terms and the rights to what it produces; mention this once.
+
+## 8. Studio asset pipeline (drop-in automation)
+Use these bundled helpers to bridge AI-built prototypes to studio-grade production assets without rewriting layouts:
+
+| Gap | Script / Primitive | How it works |
+|---|---|---|
+| Parametric 3D `.glb` | `scripts/build_glb.py` | Run via `blender --background --python scripts/build_glb.py -- --preset torus --out assets/3d/hero.glb`. Swap in real client/CC0 `.glb` + `.hdr` at the same path later. |
+| Theatre.js camera path | `scripts/generate_theatre_state.py` | Emits a valid `assets/theatre/state.json` keyframe timeline for scroll-scrubbed 3D. Enable `?studio=1` in the browser for a human designer to adjust and re-export. |
+| Rive `.riv` state machines | `patterns/effects/rive-or-canvas-slot.js` | Shared `progress` / `stateIndex` / `isHovered` contract: runs a lightweight Canvas state machine until `assets/rive/<name>.riv` is dropped in. |
+| Brand photography batch | `scripts/optimize_assets.py` | Detects double extensions (`.webp.jpg`), resizes without upscaling, outputs `.webp`, and flags assets over 450 KB. |

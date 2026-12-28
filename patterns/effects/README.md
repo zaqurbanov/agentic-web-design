@@ -12,3 +12,4 @@ Lightweight, zero-dependency CSS & JS visual effects built for 60 fps and `prefe
 | `scroll-story-canvas.js` | Single-scroll cinema frame deck + scrubbed scroll story | 1 scroll tick = 1 crisp act; zero multi-scroll drag |
 | `adaptive-nav-theme.js` | Automatic `data-nav-theme="dark"\|"light"` header & rail inversion | `IntersectionObserver` driven; flips chrome over dark/light chapters |
 | `sticky-depth-stage.js` | Sticky 3-layer scroll-scrubbed zoom-out + peeling wings | GPU-only transforms; includes step-pill jump controls |
+| `rive-or-canvas-slot.js` | Drop-in Rive `.riv` state-machine wrapper with 60 fps Canvas fallback | Shared `progress`/`stateIndex`/`isHovered` contract |
